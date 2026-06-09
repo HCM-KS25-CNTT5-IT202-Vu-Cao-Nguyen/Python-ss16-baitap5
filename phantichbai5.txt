@@ -1,0 +1,150 @@
+Hàm phụ trợ find_patient_index(patients, er_id)
+Input
+patients: List chứa các hồ sơ bệnh nhân.
+er_id: Mã ER cần tìm.
+Output
+int: vị trí index nếu tìm thấy.
+-1: nếu không tìm thấy.
+Thuật toán
+Chuẩn hóa er_id bằng strip() và upper()
+
+Duyệt từng phần tử trong patients
+
+Nếu record.startswith(er_id):
+    return index
+
+Kết thúc vòng lặp:
+    return -1
+Hàm phụ trợ extract_vital_value(vital_string)
+Input
+Chuỗi sinh hiệu:
+"HR:115"
+"TEMP:39.5"
+Output
+115.0
+39.5
+Thuật toán
+
+Dùng split(":")
+
+Ví dụ:
+
+"HR:115".split(":")
+
+Kết quả:
+
+["HR", "115"]
+
+Lấy phần tử thứ 2:
+
+float(parts[1])
+
+Trả về:
+
+115.0
+Pseudocode
+Tách chuỗi bằng dấu :
+
+Lấy phần số phía sau
+
+Ép sang float
+
+Trả về kết quả
+Hàm display_dashboard(patients)
+Input
+patients: list
+Output
+None
+Xử lý
+Nếu danh sách rỗng:
+    thông báo khoa cấp cứu trống
+
+Duyệt danh sách
+
+split("|")
+
+Hiển thị dữ liệu dạng bảng
+Hàm admit_patient(patients)
+Input
+patients: list
+Output
+None
+Xử lý
+Nhập mã ER
+Kiểm tra rỗng
+Kiểm tra trùng
+
+Nhập tên
+Kiểm tra rỗng
+
+Nhập HR
+Kiểm tra là số > 0
+
+Nhập TEMP
+Kiểm tra là số >= 36.5
+
+Ghép:
+ER04|Pham Thi Dung|HR:95|TEMP:38.4
+
+append vào list
+Hàm update_vitals(patients)
+Input
+patients: list
+Output
+None
+Xử lý
+Nhập mã ER
+
+Tìm index
+
+Nếu không tồn tại:
+    báo lỗi
+
+split("|")
+
+Cho chọn:
+1. HR
+2. TEMP
+
+Cập nhật phần tử tương ứng
+
+join()
+
+Gán lại vào list
+Hàm trigger_red_alert(patients)
+Input
+patients: list
+Output
+None
+Xử lý
+Duyệt toàn bộ danh sách
+
+Tách HR
+Tách TEMP
+
+Nếu:
+HR > 100
+hoặc
+TEMP >= 39
+
+In cảnh báo
+
+Đếm số lượng
+Hàm discharge_patient(patients)
+Input
+patients: list
+Output
+None
+Xử lý
+Nhập mã ER
+
+Tìm index
+
+Nếu không tồn tại:
+    báo lỗi
+
+Lấy tên bệnh nhân
+
+pop(index)
+
+Thông báo thành công
